@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Arulmigu Bhadreshwari Amman Temple</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Tamil:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. GLOBAL STYLES --- */
+        :root {
+            --primary-color: #800000; /* Maroon */
+            --gold-accent: #C59856;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gold Gradient Background to match Home */
+            background: linear-gradient(90deg, #C59856 0%, #FFF6B6 50%, #C59856 100%);
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3 { font-family: 'Cinzel', serif; color: var(--primary-color); text-transform: uppercase; }
+        .tamil { font-family: 'Noto Sans Tamil', sans-serif; }
+
+        /* --- 2. NAVIGATION BAR --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 40px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { display: flex; align-items: center; text-decoration: none; color: var(--primary-color); }
+        .logo-text { display: flex; flex-direction: column; font-weight: 700; line-height: 1.2; font-size: 1.1rem; text-transform: uppercase; }
+        
+        .nav-links { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+        .nav-links a { color: #333; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: #333; }
+
+        /* --- 3. PAGE CONTENT --- */
+        .history-container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary-color);
+        }
+
+        .history-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .history-img {
+            width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid var(--gold-accent);
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .history-text {
+            font-size: 1.1rem;
+            text-align: justify;
+            color: #444;
+        }
+
+        /* Initial letter styling */
+        .dropcap::first-letter {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            float: left;
+            line-height: 1;
+            padding-right: 10px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* --- 4. FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 50px;
+            border-top: 1px solid #ccc;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 80px; left: 0; width: 100%;
+                background: white; padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .history-container { margin: 30px 15px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <div class="logo-text">
+                <span>Arulmigu Bhadreshwari</span>
+                <span>Amman Temple</span>
+            </div>
+        </a>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html" class="active">History</a></li>
+            <li><a href="pooja.html">Pooja</a></li>
+            <li><a href="functions.html">Functions</a></li>
+            <li><a href="committee.html">Committee</a></li>
+            <li><a href="donate.html">Donate</a></li>
+        </ul>
+    </nav>
+
+    <section class="history-container">
+        <div class="history-header">
+            <h2 class="tamil">ஆலய வரலாறு</h2>
+            <h1>Temple History</h1>
+        </div>
+
+        <img src="history.jpg" alt="Temple History Image" class="history-img">
+
+        <div class="history-text">
+            <p class="dropcap">
+                இயற்கை எழில் கொஞ்சும் குமரி மாவட்டத்தின் தென்கோடி முனையாம் காஞ்சாம்புரம் என்ற சிற்றூரில் அம்பிகை அருள் மிகு ஸ்ரீ பத்ரேஸ்வரி அம்மன் அனைவருக்கும்    சுபிச்சம் வழங்கி  அருள் ஆட்சி நடத்தி வருகிறாள். அம்பாள் அனைவருக்கும் தாயாக இருந்து குறைகளை நிவர்த்தி செய்து வருகிறாள் .  
+            </p>
+            
+            <p>
+                இந்த ஆலயம் சுமார் நூறு ஆண்டுகள் பழமை வாய்ந்தது.இந்த ஆலயத்தை பற்றிய செவிவழி கதைகள் மூலமாக இதன் வரலாற்றை உருவாக்கி உள்ளோம்.
+            
+            <p>
+                 பல நூற்றாண்டுகளுக்கு முன்னால் சேர மன்னனின் படை தளபதி ஒருவருக்கு நீண்ட நாட்களாக பிள்ளை பாக்கியம் இல்லாமல் இருந்தது .இதனால் படை தளபதியின் மனைவி மிகுந்த கவலை கொண்டாள்.தனது அன்புக்கு உரியவளின் கவலையால் வேதனை அடைந்த படை தளபதி அதற்க்கு பரிகாரம் காண முடிவு செய்தார்.தனது மன்னர் மூலமாக அரசவை தலைமை ஜோதிடரை நாடி தனது நிலையை விளக்கினார்.படைத்தளபதி மற்றும் அவர் மனைவியின் ஜாதகங்களை ஆராய்ந்த ஜோதிடர் ,அம்மன் மற்றும் சிவனை வணங்கி பூஜைகள் செய்து அந்த விக்ரகங்களை சேர நாட்டின் தென்பகுதியில் கடலோர பகுதியான நீராழி என்னும் இடத்தில அம்மனையும் தற்போதைய ஒற்றைகால் மண்டபத்தில் (காஞ்சாம்புரம் அருகில் உள்ள சிறு கிராமம் )சிவனையும் பிரதிஷ்டை செய்யுமாறு கேட்டு கொண்டார் .ஆஸ்தான ஜோதிடர் சொன்னபடியே படைதளபதி அம்மன் மற்றும் சிவன் விக்ரகங்களை பூஜை செய்தார் .அவர் மனைவிக்கு குழந்தை பாக்கியம் கிடைத்தது . .
+            </p>
+			    இதனால் மகிழ்ச்சி அடைந்த படை தளபதி தனது பரிவாரங்களுடன் ஜோதிடர் சொன்ன நீராழி என்ற இப்போதைய ஆலயம் அமைந்து இருக்கும் இடத்தை அடைந்தார்.இந்த பகுதி அடர்ந்த கானகமாக இருந்தது .அதில் பலதரப்பட்ட வனவிலங்குகள் வாழ்ந்து வந்தன.அந்த அடர்ந்த கானகத்தில் தாமரை மலர்கள் பூத்து குலுங்கிய தடாகம் ஒன்று இருந்தது .அதன் கரையோரம் செண்பக மரங்கள் பூத்து தனது நறுமணத்தை பரப்பின.தடாக கரையில் அம்மனை வைத்து பூஜை செய்தனர்.தளபதி திரும்பி தனது அரசைவுக்கு சென்றார்.ஆனால் படை வீரர்கள் அங்கேயே தங்கி அம்மனுக்கு பூஜை செய்து வந்தனர் .
+			</p>
+			    காலதேவனின் சுழற்சியால் பல ஆண்டுகளுக்கு பிறகு அந்த இடம் சுவடு தெரியாமல் அழிந்து போனது.நூறாண்டுகள் கடந்தன .மனிதனின் நாகரீக வளர்ச்சியால் கானகங்கள் அழிக்கப்பட்டன .வனவிலங்குகள் அழிக்கப்பட்டன.
+		    </p>
+				கி.பி 1890 களில் ஈஸ்வரபாக்கியம் என்ற பத்மநாபநாடார் இந்த பகுதியில் வெற்றிலை தோட்டம் வைத்து இருந்தார் .அந்த வெற்றிலை தோட்டம் அருகில் இருந்த குளத்தில் இருந்து தண்ணீர் எடுத்து வெற்றிலை தோட்டத்திற்கு ஊற்றுவார் .இந்த நிலையில் அந்த குளக்கரையில் மூன்று புற்றுகள் உருவாகின.அந்த புற்றுக்குள் கடந்தைகள் கூடு கட்டி இருந்தது .இந்த கடந்தைகள் அந்த பக்கம் வரும் மக்களை கொட்டின.ஈஸ்வரபக்கியத்தால் தோட்டத்திற்கு தண்ணீர் ஊற்ற முடியவில்லை.
+				ஆனால் அவருக்கு அந்த புற்றில் தெய்வாம்சம் பொருந்தி இருப்பது போல் தோன்றியது.அவர் அப்படி யோசனையில் இருக்கும்போது அவருடைய நண்பர் ஒருவர் அந்த வழியாக வந்தார்.அவரிடம் இந்த புற்றை பற்றி சொன்ன ஈஸ்வரபாக்கியம் தான் அந்த இடத்தில் விளக்கு ஏற்றி பூஜை செய்வதாக கூறினார் .அதை கேட்டதும் அவர் நண்பர் அவரை கிண்டல் செய்தார். ஆனால் என்ன ஆச்சரியம் மறு நிமிடத்தில் கடந்தைகள் அந்த இடத்தை விட்டு மறைந்தன.அம்பாளின் ஆட்சி அந்த இடத்தில் பல நூறாண்டுகளாக நடந்து வந்திருப்பதை ஈஸ்வரபாக்கியம் உணர்ந்தார் .
+			</p>
+				தான் வேண்டியப்படி ஈஸ்வரபக்கியம் அவர்கள் அந்த புற்று இருந்த இடத்தில் பட்டு துணி போர்த்தி சூலம் நட்டு தினமும் மாலை வேளையில் விளக்கு வைத்து பூஜை செய்ய ஆரம்பித்தார்.அவருக்கு நினைத்த காரியங்கள் நடந்தேறியது .ஊர்மக்களும் வழிபட ஆரம்பித்தனர் .அம்பாளின் அருள் அனைவருக்கும் கிடைக்க தொடங்கியது .ஈஸ்வரபாக்கியம் அவர்களின் மறைவுக்கு பிறகு அவரின் வாரிசான வேலாயுதன் நாடார் அம்மனுக்கு பூஜை செய்ய ஆரம்பித்தார் .
+​ ​		</div>
+    </section>
+
+    <footer>
+        <p style="margin: 0;">&copy; 2025 Arulmigu Bhadreshwari Amman Temple</p>
+        <p style="margin: 5px 0 0; font-weight: bold; color: #800000;">
+            Designed by Saidharshini Info Solution, Palamadam, Kanniyakumari Dist - 629154
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

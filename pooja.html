@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pooja Timings - Arulmigu Bhadreshwari Amman Temple</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Tamil:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. GLOBAL STYLES --- */
+        :root {
+            --primary-color: #800000; /* Maroon */
+            --gold-accent: #C59856;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0;
+            background: linear-gradient(90deg, #C59856 0%, #FFF6B6 50%, #C59856 100%);
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Cinzel', serif; color: var(--primary-color); text-transform: uppercase; }
+        .tamil { font-family: 'Noto Sans Tamil', sans-serif; }
+
+        /* --- 2. NAVIGATION BAR --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 40px; height: 85px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo-box { display: flex; flex-direction: column; text-decoration: none; }
+        .logo-text { color: var(--primary-color); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; line-height: 1.2; }
+        .trust-text { color: #555; font-size: 0.75rem; font-family: sans-serif; margin-top: 2px; }
+
+        .nav-links { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+        .nav-links a { color: #333; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); border-bottom: 2px solid var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: #333; }
+
+        /* --- 3. PAGE CONTENT --- */
+        .container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h2 { font-size: 2rem; margin-bottom: 10px; }
+
+        .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 30px; margin-bottom: 50px; }
+
+        .pooja-card {
+            background: var(--glass-bg);
+            padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary-color);
+        }
+
+        .pooja-card h3 { border-bottom: 2px solid var(--gold-accent); padding-bottom: 10px; margin-bottom: 20px; }
+
+        .time-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #ccc; }
+        .time-row:last-child { border-bottom: none; }
+        .time-label { font-weight: bold; }
+        .time-val { color: var(--primary-color); font-weight: 700; }
+
+        /* --- NEW CSS FOR AMMAN IMAGES SECTION --- */
+        .amman-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px; /* Space below images */
+        }
+
+        .amman-img-card {
+            background: var(--glass-bg);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid var(--gold-accent); /* Gold border */
+            transition: transform 0.3s ease;
+        }
+
+        .amman-img-card:hover {
+            transform: translateY(-10px); /* Slight lift on hover */
+        }
+
+        .amman-img-card img {
+            width: 100%;
+            height: 350px; /* Fixed height for uniformity */
+            object-fit: cover; /* Ensures image fills the box neatly */
+            border-radius: 15px;
+            filter: brightness(1.05); /* Make images slightly brighter */
+        }
+
+        /* Monthly & Annual Highlights */
+        .highlight-box {
+            background: var(--primary-color); color: white;
+            padding: 40px; border-radius: 20px; margin-bottom: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .highlight-box h2 { color: var(--gold-accent); border-bottom: 1px solid var(--gold-accent); padding-bottom: 10px; }
+        .highlight-list { list-style: none; padding: 0; }
+        .highlight-list li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; }
+        .highlight-list i { color: var(--gold-accent); margin-top: 5px; }
+
+        /* Remedies / Pariharam Section */
+        .remedy-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .remedy-card {
+            background: var(--white); padding: 25px; border-radius: 15px;
+            text-align: center; border: 2px solid var(--gold-accent);
+            transition: 0.3s;
+        }
+        .remedy-card:hover { transform: translateY(-10px); background: #fffcf0; }
+        .remedy-card i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 15px; }
+
+        /* --- 4. FOOTER --- */
+        footer {
+            text-align: center; padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 50px; border-top: 1px solid #ccc;
+            font-size: 0.85rem; color: #555;
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.active {
+                display: flex; flex-direction: column; position: absolute;
+                top: 85px; left: 0; width: 100%; background: white; padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .schedule-grid, .amman-gallery-grid { grid-template-columns: 1fr; }
+            .amman-img-card img { height: 280px; /* Smaller height on phones */ }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-box">
+            <span class="logo-text">Arulmigu Bhadreshwari Amman Temple</span>
+            <span class="trust-text">Samrakshana Seva Trust 179/2004 | Kanjampuram</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="pooja.html" class="active">Pooja</a></li>
+            <li><a href="functions.html">Functions</a></li>
+            <li><a href="committee.html">Committee</a></li>
+            <li><a href="donate.html">Donate</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="section-header">
+            <h2 class="tamil">பூஜை விவரங்கள்</h2>
+            <p>தினசரி காலை மற்றும் மாலை வேளைகளில் அம்மனுக்கு விசேஷ பூஜைகள் நடைபெறுகின்றன.</p>
+        </div>
+
+        <div class="schedule-grid">
+            <div class="pooja-card">
+                <h3 class="tamil"><i class="fas fa-sun"></i> காலை பூஜைகள்</h3>
+                <div class="time-row"><span class="time-label tamil">திருநடை திறப்பு</span> <span class="time-val">05:30 AM</span></div>
+                <div class="time-row"><span class="time-label tamil">நிர்மால்ய பூஜை</span> <span class="time-val">05:35 AM</span></div>
+                <div class="time-row"><span class="time-label tamil">அபிஷேகம்</span> <span class="time-val">06:00 AM</span></div>
+                <div class="time-row"><span class="time-label tamil">உஷ பூஜை & தீபாராதனை</span> <span class="time-val">06:30 AM</span></div>
+                <div class="time-row"><span class="time-label tamil">அத்தாள பூஜை</span> <span class="time-val">09:00 AM</span></div>
+                <div class="time-row"><span class="time-label tamil">திருநடை அடைப்பு</span> <span class="time-val">09:30 AM</span></div>
+            </div>
+
+            <div class="pooja-card">
+                <h3 class="tamil"><i class="fas fa-moon"></i> மாலை பூஜைகள்</h3>
+                <div class="time-row"><span class="time-label tamil">திருநடை திறப்பு</span> <span class="time-val">05:30 PM</span></div>
+                <div class="time-row"><span class="time-label tamil">அலங்கார தீபாராதனை</span> <span class="time-val">06:30 PM</span></div>
+                <div class="time-row"><span class="time-label tamil">அத்தாள பூஜை</span> <span class="time-val">07:30 PM</span></div>
+                <div class="time-row"><span class="time-label tamil">திருநடை அடைப்பு</span> <span class="time-val">08:00 PM</span></div>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 50px;">
+            <h2 class="tamil" style="color: var(--primary-color);">அம்மன் தரிசனம்</h2>
+            <p>அன்னையின் திவ்ய அலங்காரக் காட்சிகள்</p>
+        </div>
+
+        <div class="amman-gallery-grid">
+            <div class="amman-img-card">
+                <img src="amman_pooja1.jpg" alt="Amman Alankaram 1">
+            </div>
+            
+            <div class="amman-img-card">
+                <img src="amman_pooja2.jpg" alt="Amman Alankaram 2">
+            </div>
+            
+            <div class="amman-img-card">
+                <img src="amman_pooja3.jpg" alt="Amman Alankaram 3">
+            </div>
+        </div>
+        <div class="highlight-box">
+            <h2 class="tamil">மாதாந்திர & வருடாந்திர விசேஷங்கள்</h2>
+            <ul class="highlight-list tamil">
+                <li><i class="fas fa-check-circle"></i> மாதந்தோறும் முதல் ஞாயிற்று கிழமை <strong>அன்னதானம்</strong> நடைபெறுகிறது.</li>
+                <li><i class="fas fa-check-circle"></i> மாதந்தோறும் <strong>ஆயில்ய நட்சத்திரம்</strong> அன்று காலை 9:00 மணிக்கு ஆயில்ய பூஜை நடைபெறும்.</li>
+                <li><i class="fas fa-check-circle"></i> மாதந்தோறும் <strong>சங்கடஹர சதுர்த்தி</strong> அன்று மாலை 4:30 மணிக்கு கணபதிக்கு சிறப்பு அபிஷேகம் மற்றும் பூஜை.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>பௌர்ணமி</strong> அன்று திருவிளக்கு பூஜை நடைபெறும்.</li>
+                <li><i class="fas fa-star"></i> <strong>விநாயக சதுர்த்தி:</strong> மகா கணபதி ஹோமம் நடைபெறும்.</li>
+                <li><i class="fas fa-star"></i> <strong>ஆடி செவ்வாய்:</strong> ஆடி முதல் செவ்வாய் அன்று அகண்ட நாம ஜெப பூஜை நடைபெறும்.</li>
+                <li><i class="fas fa-star"></i> <strong>கார்த்திகை:</strong> கார்த்திகை 1 முதல் 41 நாட்கள் வரை மண்டல சிறப்பு பூஜைகள் நடைபெறும்.</li>
+            </ul>
+        </div>
+
+        <div class="section-header">
+            <h2 class="tamil">வேண்டி பலன் கிடைக்கும் பரிகாரங்கள்</h2>
+            <p>பக்தர்களின் குறைகள் தீர ஆலயத்தில் மேற்கொள்ளப்படும் சிறப்பான பரிகார முறைகள்.</p>
+        </div>
+
+        <div class="remedy-section tamil">
+            <div class="remedy-card">
+                <i class="fas fa-hands-holding"></i>
+                <h3>திருமண வரம்</h3>
+                <p>அம்மனுக்கு தாலியும் பட்டு புடவையும் காணிக்கையாக செலுத்தினால் தடைபட்ட திருமணங்கள் விரைவில் கைகூடும்.</p>
+            </div>
+            <div class="remedy-card">
+                <i class="fas fa-baby"></i>
+                <h3>புத்திர பாக்கியம்</h3>
+                <p>சன்னதியில் குழந்தை வேண்டி பிரார்த்தித்து, பாக்கியம் கிடைத்த பின் இங்கு பெயர் சூட்டுதல் மற்றும் சோறு ஊட்டுதல் நேர்த்திக்கடன் செலுத்தலாம்.</p>
+            </div>
+            <div class="remedy-card">
+                <i class="fas fa-shield-virus"></i>
+                <h3>தோஷ நிவர்த்தி</h3>
+                <p>ராகு-கேது தோஷம் உள்ளவர்கள் இங்குள்ள நாகர் தெய்வங்களுக்கு 7 ஆயில்ய பூஜைகள் (பால், மஞ்சள் பொடி) சமர்ப்பித்தால் தோஷ நிவர்த்தி உண்டாகும்.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Arulmigu Bhadreshwari Amman Temple, Kanjampuram.</p>
+        <p style="font-weight: bold; color: var(--primary-color); margin-top: 5px;">
+            Designed by Saidharshini Info Solution, Palamadam, Kanniyakumari Dist 629154
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

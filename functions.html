@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions & Gallery - Arulmigu Bhadreshwari Amman Temple</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Tamil:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. GLOBAL STYLES --- */
+        :root {
+            --primary-color: #800000; /* Maroon */
+            --gold-accent: #C59856;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(90deg, #C59856 0%, #FFF6B6 50%, #C59856 100%);
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Cinzel', serif; color: var(--primary-color); text-transform: uppercase; }
+        .tamil { font-family: 'Noto Sans Tamil', sans-serif; }
+
+        /* --- 2. NAVIGATION BAR --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 40px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { display: flex; align-items: center; text-decoration: none; color: var(--primary-color); }
+        .logo-text { display: flex; flex-direction: column; font-weight: 700; line-height: 1.2; font-size: 1.1rem; text-transform: uppercase; }
+        
+        .nav-links { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+        .nav-links a { color: #333; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: #333; }
+
+        /* --- 3. GALLERY SECTION --- */
+        .page-header {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 4px solid var(--white);
+            height: 250px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            z-index: 5;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(128, 0, 0, 0.8);
+            color: var(--white);
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        /* --- 4. FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 50px;
+            border-top: 1px solid #ccc;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 80px; left: 0; width: 100%;
+                background: white; padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <div class="logo-text">
+                <span>Arulmigu Bhadreshwari</span>
+                <span>Amman Temple</span>
+            </div>
+        </a>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="pooja.html">Pooja</a></li>
+            <li><a href="functions.html" class="active">Functions</a></li>
+            <li><a href="committee.html">Committee</a></li>
+            <li><a href="donate.html">Donate</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h2 class="tamil">ஆலய விழாக்கள்</h2>
+        <h1>Functions & Gallery</h1>
+        <p>Capturing the divine moments and celebrations at Kanjampuram.</p>
+    </div>
+
+    <div class="gallery-grid">
+        
+        <div class="gallery-item">
+            <img src="fest1.jpg" alt="Temple Festival">
+            <div class="overlay">
+                <h4 style="margin: 0;">Annual Kodai Festival</h4>
+                <p style="font-size: 0.8rem; margin-top: 5px;">A grand celebration of devotion.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="fest2.jpg" alt="Aadi Chevvai">
+            <div class="overlay">
+                <h4 style="margin: 0;">Aadi Chevvai Pooja</h4>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Special prayers during the month of Aadi.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="fest3.jpg" alt="Deepam Festival">
+            <div class="overlay">
+                <h4 style="margin: 0;">Karthigai Deepam</h4>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Lighting the temple with divine lamps.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="fest4.jpg" alt="Annadhanam">
+            <div class="overlay">
+                <h4 style="margin: 0;">Annadhanam Seva</h4>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Serving the community with Goddess's grace.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="fest5.jpg" alt="Temple Renovation">
+            <div class="overlay">
+                <h4 style="margin: 0;">Gopura Dharshan</h4>
+                <p style="font-size: 0.8rem; margin-top: 5px;">The magnificent view of the temple tower.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="fest6.jpg" alt="Cultural Events">
+            <div class="overlay">
+                <h4 style="margin: 0;">Bharatanatyam Performance</h4>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Cultural tributes to the Mother Goddess.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p style="margin: 0;">&copy; 2025 Arulmigu Bhadreshwari Amman Temple</p>
+        <p style="margin: 5px 0 0; font-weight: bold; color: #800000;">
+            Designed by Saidharshini Info Solution, Palamadam, Kanniyakumari Dist - 629154
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>

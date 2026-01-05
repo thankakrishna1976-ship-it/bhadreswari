@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Arulmigu Bhadreshwari Amman Temple</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Tamil:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. GLOBAL STYLES --- */
+        :root {
+            --primary-color: #800000; /* Maroon */
+            --gold-accent: #C59856;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --whatsapp-green: #25D366;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0;
+            background: linear-gradient(90deg, #C59856 0%, #FFF6B6 50%, #C59856 100%);
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Cinzel', serif; color: var(--primary-color); text-transform: uppercase; }
+        .tamil { font-family: 'Noto Sans Tamil', sans-serif; }
+
+        /* --- 2. NAVIGATION BAR --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 40px; height: 85px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo-box { display: flex; flex-direction: column; text-decoration: none; }
+        .logo-text { color: var(--primary-color); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; line-height: 1.2; }
+        .trust-text { color: #555; font-size: 0.75rem; font-family: sans-serif; margin-top: 2px; }
+
+        .nav-links { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+        .nav-links a { color: #333; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); border-bottom: 2px solid var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: #333; }
+
+        /* --- 3. PAGE CONTENT --- */
+        .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h2 { font-size: 2.2rem; margin-bottom: 10px; }
+
+        .donate-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .donate-card {
+            background: var(--glass-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid var(--gold-accent);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .donate-card i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 15px; }
+
+        /* Bank Details Styling */
+        .bank-info { text-align: left; background: white; padding: 15px; border-radius: 10px; border-left: 5px solid var(--primary-color); flex-grow: 1; }
+        .bank-info p { margin: 8px 0; font-size: 0.9rem; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .bank-info strong { color: var(--primary-color); }
+
+        /* QR Code Styling */
+        .qr-placeholder {
+            width: 180px; height: 180px;
+            margin: 15px auto;
+            border: 2px solid #ccc;
+            display: flex; align-items: center; justify-content: center;
+            background: #fff; border-radius: 10px;
+        }
+        .qr-placeholder img { width: 100%; height: 100%; object-fit: contain; }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: inline-block;
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .whatsapp-btn:hover { background: #1ebd5a; transform: scale(1.05); }
+        .whatsapp-btn i { font-size: 1.2rem; margin-right: 8px; vertical-align: middle; }
+
+        .appeal-text {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+            text-align: center;
+            border: 2px solid var(--gold-accent);
+        }
+        .appeal-text h3 { color: var(--gold-accent); margin-bottom: 15px; }
+
+        /* --- 4. FOOTER --- */
+        footer {
+            text-align: center; padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 50px; border-top: 1px solid #ccc;
+            font-size: 0.85rem; color: #555;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.active {
+                display: flex; flex-direction: column; position: absolute;
+                top: 85px; left: 0; width: 100%; background: white; padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-box">
+            <span class="logo-text">Arulmigu Bhadreshwari Amman Temple</span>
+            <span class="trust-text">Samrakshana Seva Trust 179/2004 | Kanjampuram</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="pooja.html">Pooja</a></li>
+            <li><a href="functions.html">Functions</a></li>
+            <li><a href="committee.html">Committee</a></li>
+            <li><a href="donate.html" class="active">Donate</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <div class="section-header">
+            <h2 class="tamil">நன்கொடை விவரங்கள்</h2>
+            <h1>Support Our Mission</h1>
+            <p>ஆலயப் பணிகள் மற்றும் சமூக நலத் திட்டங்களுக்கு உங்கள் பங்களிப்பை வழங்கி அம்மனின் அருளைப் பெற வேண்டுகிறோம்.</p>
+        </div>
+
+        <div class="donate-wrapper">
+            
+            <div class="donate-card">
+                <i class="fas fa-university"></i>
+                <h3 class="tamil">ஆலய நிர்வாகக் கணக்கு</h3>
+                <p style="font-size: 0.85rem; margin-bottom: 15px;">(திருப்பணி மற்றும் நிர்வாகச் செலவுகளுக்கு)</p>
+                <div class="bank-info">
+                    <p><strong>Name:</strong> Samrakshana Seva Trust</p>
+                    <p><strong>Account No:</strong> 000000000000</p>
+                    <p><strong>Bank:</strong> Bank Name</p>
+                    <p><strong>Branch:</strong> Branch Name</p>
+                    <p><strong>IFSC:</strong> ABCD0123456</p>
+                </div>
+            </div>
+
+            <div class="donate-card" style="border-color: var(--primary-color);">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3 class="tamil">ஸ்ரீ பத்ரா உதவும் உள்ளங்கள் கணக்கு</h3>
+                <p style="font-size: 0.85rem; margin-bottom: 15px;">(கல்வி, மருத்துவம் & அன்னதான உதவிகளுக்கு)</p>
+                <div class="bank-info">
+                    <p><strong>Name:</strong> Sree Bhadra Helping Minds</p>
+                    <p><strong>Account No:</strong> 000000000000</p>
+                    <p><strong>Bank:</strong> Bank Name</p>
+                    <p><strong>Branch:</strong> Branch Name</p>
+                    <p><strong>IFSC:</strong> ABCD0123456</p>
+                </div>
+            </div>
+
+            <div class="donate-card">
+                <i class="fas fa-qrcode"></i>
+                <h3 class="tamil">UPI வழியாக</h3>
+                <p style="font-size: 0.85rem;">G-Pay / PhonePe / Paytm</p>
+                <div class="qr-placeholder">
+                    <img src="qr_code.jpg" alt="UPI QR Code">
+                </div>
+                <p style="font-weight: bold; color: var(--primary-color);">UPI ID: example@upi</p>
+            </div>
+
+        </div>
+
+        <div class="appeal-text tamil">
+            <h3>ஸ்ரீ பத்ரா உதவும் உள்ளங்கள் (Sree Bhadra Helping Minds)</h3>
+            <p>எமது அமைப்பின் மூலம் மேற்கொள்ளப்படும் சமூக நலப் பணிகளைத் தெரிந்துகொள்ளவும், இணைந்து பணியாற்றவும் எமது WhatsApp குழுவில் இணையுங்கள்.</p>
+            
+            <a href="https://chat.whatsapp.com/EPVv70mluprClVsLU1LjWV" class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> வாட்ஸ்அப் குழுவில் இணையுங்கள்
+            </a>
+            
+            <p style="margin-top: 20px; font-size: 0.9rem; font-style: italic;">
+                "உதவும் கரங்களே உலகைக் காக்கும் - அன்னை பத்ரேஸ்வரியின் அருள் பெருகட்டும்"
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Arulmigu Bhadreshwari Amman Temple, Kanjampuram.</p>
+        <p style="font-weight: bold; color: var(--primary-color); margin-top: 5px;">
+            Designed by Saidharshini Info Solution, Palamadam, Kanniyakumari Dist 629154
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

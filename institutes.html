@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutes - Arulmigu Bhadreshwari Amman Temple</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Tamil:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. GLOBAL STYLES --- */
+        :root {
+            --primary-color: #800000; /* Maroon */
+            --gold-accent: #C59856;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0;
+            background: linear-gradient(90deg, #C59856 0%, #FFF6B6 50%, #C59856 100%);
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Cinzel', serif; color: var(--primary-color); text-transform: uppercase; }
+        .tamil { font-family: 'Noto Sans Tamil', sans-serif; }
+
+        /* --- 2. NAVIGATION BAR --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 40px; height: 85px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo-box { display: flex; flex-direction: column; text-decoration: none; }
+        .logo-text { color: var(--primary-color); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; line-height: 1.2; }
+        .trust-text { color: #555; font-size: 0.75rem; font-family: sans-serif; margin-top: 2px; }
+
+        .nav-links { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+        .nav-links a { color: #333; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); border-bottom: 2px solid var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: #333; }
+
+        /* --- 3. PAGE CONTENT --- */
+        .container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.2rem; margin-bottom: 10px; }
+
+        .institute-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .institute-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 2px solid var(--gold-accent);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .institute-card:hover { transform: translateY(-10px); }
+
+        .inst-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 5px solid var(--primary-color); }
+
+        .inst-content { padding: 25px; text-align: left; }
+        .inst-content h3 { margin-top: 0; border-bottom: 2px solid var(--gold-accent); padding-bottom: 8px; margin-bottom: 12px; font-size: 1.1rem; }
+
+        .info-row { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; }
+        .info-row i { color: var(--primary-color); font-size: 1rem; margin-top: 3px; }
+        .info-row span { font-size: 0.9rem; color: #444; }
+
+        .contact-btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .contact-btn:hover { background: #5c0000; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        /* --- 4. FOOTER --- */
+        footer {
+            text-align: center; padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 50px; border-top: 1px solid #ccc;
+            font-size: 0.85rem; color: #555;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.active {
+                display: flex; flex-direction: column; position: absolute;
+                top: 85px; left: 0; width: 100%; background: white; padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .institute-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-box">
+            <span class="logo-text">Arulmigu Bhadreshwari Amman Temple</span>
+            <span class="trust-text">Samrakshana Seva Trust 179/2004 | Kanjampuram</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="pooja.html">Pooja</a></li>
+            <li><a href="functions.html">Functions</a></li>
+            <li><a href="committee.html">Committee</a></li>
+            <li><a href="institutes.html" class="active">Institutes</a></li>
+            <li><a href="donate.html">Donate</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <div class="section-header">
+            <h2 class="tamil">கல்வி மற்றும் கலை நிறுவனங்கள்</h2>
+            <h1>Sree Bhadra Institutes</h1>
+            <p>Aalayam dwara naduputunattu vidya mariyu kala kendralu.</p>
+        </div>
+
+        <div class="institute-grid">
+            
+            <div class="institute-card">
+                <img src="dance_school.jpg" alt="Bharathanatyam School" class="inst-img">
+                <div class="inst-content">
+                    <h3 class="tamil">ஸ்ரீ பத்ரா பரதநாட்டியப் பள்ளி</h3>
+                    <h3>Sree Bhadra School of Bharathanatyam</h3>
+                    
+                    <div class="info-row">
+                        <i class="fas fa-user-tie"></i>
+                        <span><strong>Guru:</strong> Dr. Rajasekaran, Ph.D.</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Venue:</strong> Temple Campus, Kanjampuram.</span>
+                    </div>
+                    
+                    <a href="tel:9659828283" class="contact-btn tamil">தொடர்பு கொள்ளவும்</a>
+                </div>
+            </div>
+
+            <div class="institute-card">
+                <img src="hindi_school.jpg" alt="Hindi Training" class="inst-img">
+                <div class="inst-content">
+                    <h3 class="tamil">ஸ்ரீ பத்ரா ஹிந்தி பயிற்சிப் பள்ளி</h3>
+                    <h3>Sree Bhadra Hindi Payirchi Palli</h3>
+                    
+                    <div class="info-row">
+                        <i class="fas fa-language"></i>
+                        <span><strong>Course:</strong> Hindi Language Training</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Location:</strong> Kanjampuram, Kanniyakumari.</span>
+                    </div>
+                    
+                    <a href="tel:9659828283" class="contact-btn tamil">விவரங்களுக்கு அழைக்கவும்</a>
+                </div>
+            </div>
+
+            <div class="institute-card">
+                <img src="tailoring_school.jpg" alt="Tailoring Training" class="inst-img">
+                <div class="inst-content">
+                    <h3 class="tamil">ஸ்ரீ பத்ரா தையல் பயிற்சி</h3>
+                    <h3>Sree Bhadra Tailoring Payirchi</h3>
+                    
+                    <div class="info-row">
+                        <i class="fas fa-cut"></i>
+                        <span><strong>Training:</strong> Professional Tailoring Classes</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Venue:</strong> Kanjampuram, K.K. Dist.</span>
+                    </div>
+                    
+                    <a href="tel:9659828283" class="contact-btn tamil">சேர்க்கைக்கு அழைக்கவும்</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Arulmigu Bhadreshwari Amman Temple, Kanjampuram.</p>
+        <p style="font-weight: bold; color: var(--primary-color); margin-top: 5px;">
+            Designed by Saidharshini Info Solution, Palamadam, Kanniyakumari Dist 629154
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

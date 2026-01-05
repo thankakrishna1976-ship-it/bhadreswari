@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arulmigu Bhadreshwari Amman Temple</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. GLOBAL STYLES --- */
+        :root {
+            --primary-color: #800000; /* Maroon */
+            /* CHANGED TO MAROON RAYS (Slightly transparent for glow effect) */
+            --ray-color: rgba(128, 0, 0, 0.6); 
+            --glass-bg: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gold Gradient Background */
+            background: linear-gradient(90deg, #C59856 0%, #FFF6B6 50%, #C59856 100%);
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. NAVIGATION BAR --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 40px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { display: flex; align-items: center; text-decoration: none; color: var(--primary-color); }
+        .logo-text { display: flex; flex-direction: column; font-weight: 700; line-height: 1.2; font-size: 1.1rem; text-transform: uppercase; }
+        .nav-links { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+        .nav-links a { color: #333; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: #333; }
+
+        /* --- 3. MAIN SECTION --- */
+        .hero-split {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 75vh;
+        }
+
+        /* LEFT SIDE: IMAGE AREA */
+        .hero-image-box {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        /* --- MAROON RAYS EFFECT --- */
+        .amman-glow-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .amman-glow-container::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px; 
+            height: 500px;
+            /* Creates the Maroon starburst pattern */
+            background: repeating-conic-gradient(
+                from 0deg,
+                var(--ray-color) 0deg 10deg,
+                transparent 10deg 20deg
+            );
+            z-index: -1;
+            border-radius: 50%;
+            -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 70%);
+            mask-image: radial-gradient(circle, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 70%);
+            animation: rotateRays 60s linear infinite;
+        }
+
+        .amman-glow-container img {
+            position: relative;
+            z-index: 2;
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid rgba(255,255,255,0.8);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        @keyframes rotateRays {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* RIGHT SIDE: TEXT */
+        .hero-text-box { flex: 1; text-align: left; }
+        .hero-text-box h1 { font-family: 'Noto Sans Tamil', sans-serif; color: var(--primary-color); font-size: 2.5rem; margin: 0; text-shadow: 1px 1px 0px rgba(255,255,255,0.5); }
+        .hero-text-box h2 { font-size: 1.5rem; color: #333; margin-top: 5px; font-weight: 600; }
+
+        /* MANTRA CARD */
+        .mantra-card {
+            background: var(--glass-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+        .mantra-title { color: var(--primary-color); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--primary-color); padding-bottom: 5px; margin-bottom: 10px; display: inline-block; }
+        .mantra-text { font-family: 'Noto Sans Tamil', sans-serif; font-size: 1.6rem; font-weight: 700; color: #000; line-height: 1.6; margin: 0; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 20px; background: rgba(255, 255, 255, 0.9); margin-top: 50px; border-top: 1px solid #ccc; font-size: 0.8rem; color: #555; }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-split { flex-direction: column; text-align: center; gap: 30px; padding-top: 30px; }
+            .hero-image-box { justify-content: center; }
+            .amman-glow-container img { width: 250px; height: 320px; }
+            .amman-glow-container::before { width: 400px; height: 400px; } 
+            .hero-text-box { text-align: center; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-text">
+                <span>Arulmigu Bhadreshwari</span>
+                <span>Amman Temple</span>
+				<span>Samrakshana Seva Trust 179/2004</span>
+				<span>Kanjampuram, Kanniyakumari Dist.,- 629154</span>
+            </div>
+        </a>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="pooja.html">Pooja</a></li>
+            <li><a href="functions.html">Functions</a></li>
+			<li><a href="institutes.html">Institutes</a></li>
+            <li><a href="committee.html">Committee</a></li>
+            <li><a href="donate.html">Donate</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-split">
+        
+        <div class="hero-image-box">
+            <div class="amman-glow-container">
+                <img src="amman.jpg" alt="Arulmigu Bhadreshwari Amman">
+            </div>
+        </div>
+
+        <div class="hero-text-box">
+            <h1 class="tamil">அருள்மிகு பத்ரேஸ்வரி அம்மன்</h1>
+            <h2>Arulmigu Bhadreshwari Amman Temple</h2>
+            <p>Kanjampuram, Kanniyakumari Dist.</p>
+
+            <div class="mantra-card">
+                <span class="mantra-title">Moola Manthiram</span>
+                <p class="mantra-text tamil">
+                    ஓம் சக்தி பராசக்தி<br>
+                    ஓம் பத்ரேஸ்வரி தாயே போற்றி
+                </p>
+            </div>
+        </div>
+
+    </section>
+<section id="contact" style="padding: 60px 20px; max-width: 1200px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 class="tamil">தொடர்புக்கு</h2>
+            <h1>Contact & Location</h1>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center;">
+            
+            <div style="flex: 1; min-width: 300px; background: var(--glass-bg); padding: 30px; border-radius: 15px; border-left: 5px solid var(--primary-color);">
+                <h3 style="margin-top: 0;">Temple Address</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    <strong>Arulmigu Bhadreshwari Amman Temple</strong><br>
+                    Kanjampuram, Kanniyakumari District,<br>
+                    Tamil Nadu - 629154
+                </p>
+                
+                <h3 style="margin-top: 30px;">Phone & Email</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">
+                    <i class="fas fa-phone-alt"></i> +91 96598 28283<br>
+                    <i class="fas fa-envelope"></i> kanjampuramtemple@gmail.com
+                </p>
+
+                <h3 style="margin-top: 30px;">Follow Us</h3>
+				<div style="font-size: 1.5rem; display: flex; gap: 20px;">
+				<a href="https://www.facebook.com/share/12MrrvUKYsN/" style="color: #4267B2;"><i class="fab fa-facebook"></i></a> 
+				<a href="#" style="color: #25D366;"><i class="fab fa-whatsapp"></i></a>
+				<a href="#" style="color: #FF0000;"><i class="fab fa-youtube"></i></a>
+				</div>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2); border: 4px solid white;">
+    <iframe 
+        src=""https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3948.3152641607103!2d77.14598667582328!3d8.271386200386107!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05007e283cb923%3A0xf2232f979b98b69!2sArulmigu%20Shree%20Bhadreshwari%20Amman%20Kovil%2C%20Kanjampuram!5e0!3m2!1sen!2sin!4v1766678960355!5m2!1sen!2sin" 
+		
+		width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> 
+        width="100%" 
+        height="400" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+        </div>
+    </section>
+    <footer>
+        <p style="margin: 0;">&copy; 2025 Arulmigu Bhadreshwari Amman Temple</p>
+        <p style="margin: 5px 0 0; font-weight: bold; color: #800000;">
+            Designed by Saidharshini Info Solution, Palamadam, Kanniyakumari Dist - 629154
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
